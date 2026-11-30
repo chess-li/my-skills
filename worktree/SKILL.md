@@ -19,8 +19,8 @@ description: 实质性代码变更的作业隔离纪律。用于：无 issue 流
 ## 工作流
 
 1. **快照主树**：`git status --short` 记录主 checkout 既有改动。不碰、不恢复、不提交他人改动；快照供收尾对账与撞车预判
-2. **建 worktree**：默认用宿主 harness 机制（OpenCode：`worktree_create`，名称 = 任务短名 kebab-case）；无 harness 机制时用 `git worktree add <项目根>/.worktrees/<任务名> -b worktrees/<任务名>`（分支命名与 implement 一致），首次把 `/.worktrees/` 写入 `.gitignore`（该行不夹带进任务提交）。创建前 `git worktree list` 核对路径与分支占用；基线取当前 HEAD，不擅自更换基线分支
-3. **迁入会话**：会话开在主 checkout 时，建后迁移会话（OpenCode：`session.move`）。此后第一个编辑动作前核对目标路径在 worktree 内
+2. **建 worktree**：默认用宿主 harness 的 worktree 创建机制，具体操作按 harness 读对应 reference（OpenCode 读 [references/opencode.md](references/opencode.md)）；无 harness 机制时用 `git worktree add <项目根>/.worktrees/<任务名> -b worktrees/<任务名>`（分支命名与 implement 一致），首次把 `/.worktrees/` 写入 `.gitignore`（该行不夹带进任务提交）。创建前 `git worktree list` 核对路径与分支占用；基线取当前 HEAD，不擅自更换基线分支
+3. **迁入会话**：会话开在主 checkout 时，建后用宿主 harness 的会话迁移机制把会话迁入 worktree（OpenCode 操作见 [references/opencode.md](references/opencode.md)）。此后第一个编辑动作前核对目标路径在 worktree 内
 4. 按任务自身纪律作业
 5. **收尾三选一，问用户**：合回基线 / 保留 worktree / 丢弃。合回 = 在 worktree 提交后回主 checkout 合入；丢弃 = 确认后删除
 6. **清理**：合回或丢弃后删除 worktree（harness 机制或 `git worktree remove`）；保留的在交付说明中写明路径与分支

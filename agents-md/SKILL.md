@@ -1,6 +1,6 @@
 ---
 name: agents-md
-description: 编写与改造 AGENTS.md 及同类文件（CLAUDE.md 等），使其只含代码表达不了的内容、不随代码演进腐烂。用于：为项目从零起草；诊断与精简落后的存量文件（与代码脱节、臃肿、誊写他处文档）；评审此类文件的新增内容。不用于项目基座初始化与事实标记区派生（bootstrap 的事）；不用于编写 SKILL.md（skill-creator 的事）；不用于 spec/design/术语等文档断言（各对应 skill 的事）；不用于表达层润色（writing 的事）。
+description: 编写与改造 AGENTS.md 及同类文件（CLAUDE.md 等），使其只含代码表达不了的内容、不随代码演进腐烂。用于：为项目从零起草；诊断与精简落后的存量文件（与代码脱节、臃肿、誊写他处文档）；评审此类文件的新增内容。不用于项目基座初始化与事实标记区派生（bootstrap 的事）；不用于编写 SKILL.md（skill-creator 的事）；不用于 spec/design/术语等文档断言（各对应 skill 的事）；不用于表达层润色（writing 的事）；不用于会话口头知识指示的落盘路由（local-knowledge 的事）。
 ---
 
 # AGENTS.md 编写与改造
