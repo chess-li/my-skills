@@ -2,7 +2,7 @@
   "schema": "grokbot-skills-sync/v2",
   "source": {
     "repo": "https://github.com/chess-li/my-skills.git",
-    "commit": "523b98ebc358d4c00191dbfbbdc5b468933badb9",
+    "commit": "06d8f120b91ad0d06a0e2dae75520b86be37902c",
     "dirty": true
   },
   "skills": [
@@ -33,7 +33,7 @@
     {
       "id": "code-review",
       "name": "code-review",
-      "description": "已完成代码变更的独立评审，以及收到评审意见后的验证与处理：新鲜上下文评审者、发现分级、裁决门禁、技术反馈核验。用于：代码变更完成后、提交/合并/归档前的独立质量把关，或收到代码评审意见后逐条判断。不用于实现过程中的测试先行（tdd skill 的事）；不用于验收标准验证与执行状态落盘（implement skill 的事）。",
+      "description": "已完成代码变更的独立评审，以及收到评审意见后的验证与处理：新鲜上下文评审者、发现分级、裁决门禁、技术反馈核验。用于：代码变更完成后、提交/合并/归档前的独立质量把关，或收到代码评审意见后逐条判断。不用于实现过程中的测试先行（tdd skill 的事）；不用于验收标准验证与执行状态落盘（implement skill 的事）；不用于存量测试与 spec 脱节的周期性漂移巡检（test-drift-audit skill 的事）。",
       "dir": "code-review"
     },
     {
@@ -159,7 +159,7 @@
     {
       "id": "project-verification",
       "name": "project-verification",
-      "description": "为具体项目生成并维护项目专属验证 skill 与项目验证地图，记录真实入口、操作和可观察结果。用于：反复维护的 Web、CLI、桌面或 API 需要可复用的操作路径。不用于：解释代码如何工作或寻找源码入口（how 的事）；建立本地运行通道（local-env 的事）；诊断产品回归（debug 的事）；极端界面数据（break-ui 的事）；把验收状态写入 issue（implement 的事）。",
+      "description": "为具体项目生成并维护项目专属验证 skill 与项目验证地图，记录真实入口、操作和可观察结果。用于：反复维护的 Web、CLI、桌面或 API 需要可复用的操作路径。不用于：解释代码如何工作或寻找源码入口（how 的事）；建立本地运行通道（local-env 的事）；诊断产品回归（debug 的事）；极端界面数据（break-ui 的事）；把验收状态写入 issue（implement 的事）；存量自动化测试与 spec 漂移巡检（test-drift-audit 的事）。",
       "dir": "project-verification"
     },
     {
@@ -207,7 +207,7 @@
     {
       "id": "tdd",
       "name": "tdd",
-      "description": "生产代码的测试先行纪律。用于：所有生产代码变更——写或改生产代码的动作发生时（实现新功能、修复 bug、重构等，无论从哪个流程环节进入；自认已会测试先行同样加载，凭记忆自绘纪律不算数）；是否免新失败测试由正文判定，加载前不自判。不用于：编码请求的入口判管辖（spec 的事；bug 请求入口归 debug）、验收闭环与执行状态落盘（implement 的事）、完成后的变更评审（code-review 的事）；原型、配置文件、生成代码、测试代码本身不触发。",
+      "description": "生产代码的测试先行纪律。用于：所有生产代码变更——写或改生产代码的动作发生时（实现新功能、修复 bug、重构等，无论从哪个流程环节进入；自认已会测试先行同样加载，凭记忆自绘纪律不算数）；是否免新失败测试由正文判定，加载前不自判。不用于：编码请求的入口判管辖（spec 的事；bug 请求入口归 debug）、验收闭环与执行状态落盘（implement 的事）、完成后的变更评审（code-review 的事）、存量测试与 spec 漂移巡检（test-drift-audit 的事）；原型、配置文件、生成代码、测试代码本身不触发。",
       "dir": "tdd"
     },
     {
@@ -215,6 +215,12 @@
       "name": "teach",
       "description": "Use the teach skill when the user explicitly requests its workflow.",
       "dir": "teach"
+    },
+    {
+      "id": "test-drift-audit",
+      "name": "test-drift-audit",
+      "description": "存量测试与 spec 漂移的周期性巡检：发现过期测试、僵尸绿测、未覆盖断言与孤儿测试，按基线提交归因并执行反向破坏自证。用于：排查测试偏离或过期、重构或多版本演进后审计存量测试有效性、核查测试套件与 spec 断言是否脱节。不用于：写生产代码时的测试先行（tdd 的事）；单次代码变更提交/合入前的独立评审（code-review 的事）；修复已报告的产品 bug（debug 的事）；维护端到端项目验证地图（project-verification 的事）。",
+      "dir": "test-drift-audit"
     },
     {
       "id": "txt",
