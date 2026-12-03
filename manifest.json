@@ -2,7 +2,7 @@
   "schema": "grokbot-skills-sync/v2",
   "source": {
     "repo": "https://github.com/chess-li/my-skills.git",
-    "commit": "7424142d9d174425d4e9ca79d357bd230c1f309b",
+    "commit": "4f4a80657dcb9fcb127ae6c73fb0331ac0500658",
     "dirty": true
   },
   "skills": [

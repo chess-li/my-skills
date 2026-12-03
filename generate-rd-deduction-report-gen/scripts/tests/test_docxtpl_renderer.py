@@ -1,19 +1,23 @@
+import importlib.util
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from docx import Document
-from docxtpl import DocxTemplate
-from jinja2 import UndefinedError
-from openpyxl import load_workbook
+HAS_DOCXTPL = importlib.util.find_spec("docxtpl") is not None
+if HAS_DOCXTPL:
+    from docx import Document
+    from docxtpl import DocxTemplate
+    from jinja2 import UndefinedError
+    from openpyxl import load_workbook
 
-from scripts.tests.test_data_model import valid_input
-from scripts.data_model import RDProjectData
-from scripts.generate_rd_docs import build_context, main, render_docx_template, validate_input, validate_template_contract
+    from scripts.tests.test_data_model import valid_input
+    from scripts.data_model import RDProjectData
+    from scripts.generate_rd_docs import build_context, main, render_docx_template, validate_input, validate_template_contract
 
 
+@unittest.skipUnless(HAS_DOCXTPL, "docxtpl is not installed")
 class DocxTemplateRendererTest(unittest.TestCase):
     def test_list_channel_supplements_are_excluded_from_docx_context(self):
         facts = valid_input()

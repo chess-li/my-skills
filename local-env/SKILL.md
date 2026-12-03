@@ -12,6 +12,7 @@ description: 维护项目本地运行目录 `.local-env`：发现入口、引导
 护栏：
 - 契约：项目根 `.local-env/start`（可执行）与 `.local-env/url`（非空，探活地址）；目录本身或其中文件可以是软链。多服务拓扑清单 `.local-env/topology.md` 存在即契约——缺不强制补（本地测试需要多服务时按引导第 4 问建立）；写入归 local-knowledge 路由，读取归本 skill，格式见 §1 模板
 - `.local-env/test` 若存在，归 tdd 的测试信道。本 skill 不创建、不执行、不单独删除其内容，不把它算进 start/url 是否可用。删除整个 `.local-env` 仍走既有确认
+- 多 Agent / 多 worktree 并发测试，或单功能需同时启动多个服务（含 `docker-compose`）时，读取 [并发测试与多服务隔离参考](references/concurrent-isolation.md)（单服务单会话任务不读）
 - `.local-env/` 不进版本库；本机用软链把该路径指到本机环境
 - 本轮用户给出的地址优先于 url 文件
 - 不诊断、不修 bug

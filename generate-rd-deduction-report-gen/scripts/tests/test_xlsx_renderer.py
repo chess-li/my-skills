@@ -1,11 +1,14 @@
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 
-from scripts.generate_rd_docs import render_workbook
-from scripts.tests.test_data_model import valid_input
+HAS_DOCXTPL = importlib.util.find_spec("docxtpl") is not None
+if HAS_DOCXTPL:
+    from scripts.generate_rd_docs import render_workbook
+    from scripts.tests.test_data_model import valid_input
 
 
 def build_template(path: Path) -> None:
@@ -20,6 +23,7 @@ def build_template(path: Path) -> None:
     workbook.save(path)
 
 
+@unittest.skipUnless(HAS_DOCXTPL, "docxtpl is not installed")
 class XlsxRendererTest(unittest.TestCase):
     def test_marker_row_is_replaced_by_data_rows_and_scalars_substituted(self):
         with tempfile.TemporaryDirectory() as temp_dir:
